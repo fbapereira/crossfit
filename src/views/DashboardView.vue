@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { Info } from 'lucide-vue-next'
 import DashboardHeader from '../components/DashboardHeader.vue'
 import LiftRowList, { type LiftRow } from '../components/LiftRowList.vue'
 import PlatePlanner from '../components/PlatePlanner.vue'
 import PrForm from '../components/PrForm.vue'
+import PrHelp from '../components/PrHelp.vue'
 import { convert, fmt } from '../lib/units'
 import { usePrs } from '../stores/prs'
 import { useProfile } from '../stores/profile'
@@ -14,6 +16,7 @@ const u = computed(() => profile.p.unit)
 const menu = ref(false)
 const plates = ref(false)
 const form = ref(false)
+const help = ref(false)
 
 const last = computed<LiftRow[]>(() =>
   store.last.map((p) => ({
@@ -47,7 +50,9 @@ const pick = (fn: () => void) => ((menu.value = false), fn())
     <LiftRowList :rows="bests" empty="Log a PR to see it here" />
   </section>
   <section>
-    <div class="section-head"><h2>New PRs</h2></div>
+    <div class="section-head"><h2>New PRs</h2>
+      <button class="icon-btn" aria-label="What is a PR?" @click="help = true"><Info :size="22" /></button>
+    </div>
     <LiftRowList :rows="broken" empty="Beat a previous best to see it here" />
   </section>
 
@@ -61,5 +66,6 @@ const pick = (fn: () => void) => ((menu.value = false), fn())
     <button class="fab" :aria-expanded="menu" aria-label="Quick actions" @click="menu = !menu">{{ menu ? '×' : '+' }}</button>
   </div>
   <PlatePlanner :open="plates" :weights="[]" @close="plates = false" />
+  <PrHelp :open="help" @close="help = false" />
   <PrForm :open="form" @close="form = false" />
 </template>
