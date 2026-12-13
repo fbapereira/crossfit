@@ -4,7 +4,10 @@ import { fmt } from '../lib/units'
 import type { Unit } from '../types'
 
 const props = defineProps<{ step: PlanStep; unit: Unit }>()
-const colors = (p: number) => PLATE_COLORS[props.unit][p] ?? ['#4b5563', '#fff']
+const plateStyle = (p: number) => {
+  const [background, color] = PLATE_COLORS[props.unit][p] ?? ['#4b5563', '#fff']
+  return { '--h': 24 + p * 1.4 + 'px', background, color }
+}
 </script>
 
 <template>
@@ -22,8 +25,10 @@ const colors = (p: number) => PLATE_COLORS[props.unit][p] ?? ['#4b5563', '#fff']
     </template>
     <template v-else>
       <div class="bar" aria-hidden="true">
+        <span class="sleeve" />
+        <span v-for="(p, i) in [...step.plates].reverse()" :key="'l' + i" class="plate" :style="plateStyle(p)">{{ p }}</span>
         <span class="shaft" />
-        <span v-for="(p, i) in step.plates" :key="i" class="plate" :style="{ '--h': 24 + p * 1.4 + 'px', background: colors(p)[0], color: colors(p)[1] }">{{ p }}</span>
+        <span v-for="(p, i) in step.plates" :key="'r' + i" class="plate" :style="plateStyle(p)">{{ p }}</span>
         <span class="sleeve" />
       </div>
       <p class="num">{{ step.plates.length ? step.plates.join(' + ') + ' per side' : 'Empty bar' }}</p>

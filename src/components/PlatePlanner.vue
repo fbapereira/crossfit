@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { BARS, planPlates } from '../lib/plates'
+import { planPlates } from '../lib/plates'
 import { useProfile } from '../stores/profile'
 import PlateStep from './PlateStep.vue'
 import Sheet from './Sheet.vue'
@@ -22,12 +22,6 @@ const plan = computed(() => planPlates(list.value, profile.p.unit, profile.p.bar
 
 <template>
   <Sheet :open="open" title="Plate helper" @close="emit('close')">
-    <label class="field">Bar ({{ profile.p.unit }})
-      <span class="seg">
-        <button v-for="b in BARS[profile.p.unit]" :key="b" :class="{ on: profile.p.barWeight === b }"
-          @click="profile.p.barWeight = b">{{ b }}</button>
-      </span>
-    </label>
     <form class="inline" @submit.prevent="add">
       <input v-model="input" inputmode="decimal" :placeholder="`Weight (${profile.p.unit})`" aria-label="Weight to add" />
       <button class="btn" type="submit">Add weight</button>
