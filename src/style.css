@@ -201,3 +201,7 @@ label, .field { display: flex; flex-direction: column; gap: 4px; font-weight: 60
 .lifted { box-shadow: 0 2px 8px var(--color-scrim); }
 
 .tab.accent, .tab.accent.router-link-exact-active { background: var(--color-primary); color: var(--color-on-color); }
+
+.hero-cog { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: var(--color-on-color); opacity: .9; }
+.pick-row { width: 100%; text-align: left; font-weight: 600; }
+.pick-row.on { border-color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface)); }

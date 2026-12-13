@@ -25,6 +25,7 @@ export interface CalcRow {
 export interface Profile {
   name: string
   avatar?: string
+  heroLift?: string // lift id tracked on the dashboard card; undefined = heaviest
   unit: Unit
   rounding: Rounding
   barWeight: number

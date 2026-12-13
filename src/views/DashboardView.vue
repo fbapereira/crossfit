@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Calculator, Dumbbell, Info, Plus, Trophy, TrendingUp, Weight } from 'lucide-vue-next'
+import { Calculator, Dumbbell, Info, Plus, Settings, Trophy, TrendingUp, Weight } from 'lucide-vue-next'
 import DashboardHeader from '../components/DashboardHeader.vue'
 import LiftRowList, { type LiftRow } from '../components/LiftRowList.vue'
 import PlatePlanner from '../components/PlatePlanner.vue'
 import PrForm from '../components/PrForm.vue'
+import Sheet from '../components/Sheet.vue'
 import PrHelp from '../components/PrHelp.vue'
 import { ago } from '../lib/liftIcons'
 import { convert, fmt } from '../lib/units'
@@ -36,7 +37,10 @@ const broken = computed<LiftRow[]>(() =>
     main: fmt(n.weight, u.value), sub: `was ${n.prev}`, gain: `+${n.gain} ${u.value}`,
   })),
 )
-const top = computed(() => [...store.bests].sort((a, b) => b.weight - a.weight)[0])
+const picking = ref(false)
+const tracked = computed(() => profile.p.heroLift && store.lifts.some((l) => l.id === profile.p.heroLift) ? profile.p.heroLift : undefined)
+const top = computed(() => (tracked.value ? store.bestFor(tracked.value) : [...store.bests].sort((a, b) => b.weight - a.weight)[0]))
+const choose = (id?: string) => ((profile.p.heroLift = id), (picking.value = false))
 // weights of the top lift over time, for the hero sparkline
 const trend = computed(() =>
   top.value
@@ -56,9 +60,10 @@ const change = computed(() => trend.value.length > 1 ? Math.round((trend.value.a
 <template>
   <DashboardHeader />
   <section class="hero">
-    <p class="hero-label">Heaviest lift</p>
+    <button class="hero-cog" aria-label="Choose the lift to track" @click="picking = true"><Settings :size="20" /></button>
+    <p class="hero-label">{{ tracked ? 'Tracking' : 'Heaviest lift' }}</p>
     <p class="hero-big num">{{ top ? fmt(top.weight, u) : '—' }}</p>
-    <p class="hero-sub">{{ top ? `${store.liftName(top.liftId)} · ${ago(top.date)}` : 'Log a PR to get started' }}</p>
+    <p class="hero-sub">{{ top ? `${store.liftName(top.liftId)} · ${ago(top.date)}` : tracked ? `${store.liftName(tracked)} · no PR yet` : 'Log a PR to get started' }}</p>
     <div v-if="spark" class="spark">
       <svg viewBox="0 0 120 38" aria-hidden="true"><polyline :points="spark" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
       <span class="num">{{ change > 0 ? '+' : '' }}{{ change }} {{ u }}</span>
@@ -93,6 +98,14 @@ const change = computed(() => trend.value.length > 1 ? Math.round((trend.value.a
   </section>
 
   <PlatePlanner :open="plates" :weights="[]" @close="plates = false" />
+  <Sheet :open="picking" title="Lift to track" @close="picking = false">
+    <ul class="rows">
+      <li><button class="row pick-row" :class="{ on: !tracked }" @click="choose()">Heaviest lift (automatic)</button></li>
+      <li v-for="l in store.lifts" :key="l.id">
+        <button class="row pick-row" :class="{ on: tracked === l.id }" @click="choose(l.id)">{{ l.name }}</button>
+      </li>
+    </ul>
+  </Sheet>
   <PrHelp :open="help" @close="help = false" />
   <PrForm :open="form" @close="form = false" />
 </template>
