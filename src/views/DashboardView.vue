@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Calculator, Dumbbell, Info, Plus, Settings, Trophy, TrendingUp, Weight } from 'lucide-vue-next'
+import { Disc, Dumbbell, Info, Plus, Settings, Trophy, TrendingUp, Weight } from 'lucide-vue-next'
 import DashboardHeader from '../components/DashboardHeader.vue'
 import LiftRowList, { type LiftRow } from '../components/LiftRowList.vue'
 import PlatePlanner from '../components/PlatePlanner.vue'
@@ -71,9 +71,9 @@ const change = computed(() => trend.value.length > 1 ? Math.round((trend.value.a
   </section>
   <nav class="quick" aria-label="Quick actions">
     <button @click="form = true"><span><Plus :size="22" /></span>Add PR</button>
-    <button @click="plates = true"><span><Weight :size="22" /></span>Plates</button>
+    <button @click="plates = true"><span><Disc :size="22" /></span>Plates</button>
     <button @click="$router.push('/gym')"><span><Dumbbell :size="22" /></span>Workout</button>
-    <button @click="$router.push('/calculator')"><span><Calculator :size="22" /></span>Calc</button>
+    <button @click="$router.push('/calculator')"><span><Weight :size="22" /></span>Lift</button>
   </nav>
   <section>
     <div class="stats">

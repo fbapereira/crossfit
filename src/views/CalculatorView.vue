@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import LiftIcon from '../components/LiftIcon.vue'
+import { Weight } from 'lucide-vue-next'
 import { ref } from 'vue'
 import PercentChips from '../components/PercentChips.vue'
 import PlatePlanner from '../components/PlatePlanner.vue'
@@ -20,7 +20,7 @@ const setManual = () => (calc.manual = parseFloat(manualText.value.replace(',', 
 </script>
 
 <template>
-  <header class="topbar"><LiftIcon :size="28" /><h1>Lift</h1></header>
+  <header class="topbar"><Weight :size="28" /><h1>Lift</h1></header>
   <section class="stack">
     <h2>Pick the exercise</h2>
     <select v-model="calc.liftId" aria-label="Exercise">
