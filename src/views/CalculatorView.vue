@@ -3,7 +3,6 @@ import { Weight } from 'lucide-vue-next'
 import { ref } from 'vue'
 import PercentChips from '../components/PercentChips.vue'
 import PlatePlanner from '../components/PlatePlanner.vue'
-import ResultsTable from '../components/ResultsTable.vue'
 import { displayValue } from '../lib/calc'
 import { usePrs } from '../stores/prs'
 import { useCalculator } from '../stores/calculator'
@@ -22,7 +21,7 @@ const setManual = () => (calc.manual = parseFloat(manualText.value.replace(',', 
 <template>
   <header class="topbar"><Weight :size="28" /><h1>Lift</h1></header>
   <section class="stack">
-    <h2>Pick the exercise</h2>
+    <h2>1. Pick the exercise</h2>
     <select v-model="calc.liftId" aria-label="Exercise">
       <option value="">Manual 1RM</option>
       <option v-for="l in store.lifts" :key="l.id" :value="l.id">{{ l.name }}{{ store.bestFor(l.id) ? '' : ' (no PR)' }}</option>
@@ -36,13 +35,9 @@ const setManual = () => (calc.manual = parseFloat(manualText.value.replace(',', 
     </p>
   </section>
   <section class="stack">
-    <h2>Pick the percentages</h2>
+    <h2>2. Pick the percentages</h2>
     <PercentChips />
   </section>
-  <section class="stack">
-    <h2>Results for the plates</h2>
-    <button class="btn" :disabled="!calc.rows.length" @click="plan(calc.rows.map(displayValue))">Add these lifts to your backlog</button>
-    <ResultsTable @plate="(w) => plan([w])" />
-  </section>
+  <button class="btn start" :disabled="!calc.rows.length" @click="plan(calc.rows.map(displayValue))">Start</button>
   <PlatePlanner :open="open" :weights="weights" :lift-id="calc.liftId || undefined" @close="open = false" />
 </template>

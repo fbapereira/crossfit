@@ -29,17 +29,16 @@ button { cursor: pointer; }
 .num { font-variant-numeric: tabular-nums; }
 
 .page {
-  max-width: var(--col); margin: 0 auto; padding: 0 16px calc(var(--tabbar-h) + var(--safe-b) + 96px);
+  max-width: var(--col); margin: 0 auto; padding: env(safe-area-inset-top, 0px) 16px calc(var(--tabbar-h) + var(--safe-b) + 96px);
   display: flex; flex-direction: column; gap: 12px; overflow-x: hidden;
 }
 section { display: flex; flex-direction: column; gap: 8px; }
 .topbar {
   display: flex; align-items: center; gap: 12px; margin: 0 -16px; padding: 12px 16px;
   padding-top: calc(12px + env(safe-area-inset-top, 0px));
-  padding-bottom: 36px; color: var(--color-on-color);
-  background: linear-gradient(to bottom, var(--color-primary) 0%, #d2705f 55%, var(--color-bg) 100%);
+  color: var(--color-text);
 }
-.topbar a, .topbar .icon-btn { color: var(--color-on-color); }
+.topbar a, .topbar .icon-btn { color: var(--color-text); }
 .section-head { display: flex; justify-content: space-between; align-items: baseline; min-height: 44px; padding-top: 8px; }
 .hint { color: var(--color-text-muted); }
 .error { color: var(--color-text); font-weight: 600; }
@@ -156,12 +155,12 @@ label, .field { display: flex; flex-direction: column; gap: 4px; font-weight: 60
 
 /* dashboard */
 .hero {
-  margin-top: -20px; padding: 20px; color: var(--color-on-color); border-radius: 20px; gap: 2px;
+  margin-top: 16px; padding: 20px; color: var(--color-on-color); border-radius: 20px; gap: 2px;
   background: linear-gradient(135deg, var(--color-primary), #c2412e);
   box-shadow: 0 8px 24px color-mix(in srgb, var(--color-primary) 35%, transparent);
 }
 .hero-label, .hero-sub { opacity: .85; }
-.hero-big { font-size: 2.4rem; font-weight: 800; line-height: 1.1; }
+.hero-big { font-size: 2.4rem; font-weight: 800; line-height: 1.1; color: var(--color-accent); }
 .quick { display: flex; justify-content: space-between; padding: 0 4px; }
 .quick button {
   display: flex; flex-direction: column; align-items: center; gap: 6px; background: none; border: 0;
@@ -203,3 +202,14 @@ label, .field { display: flex; flex-direction: column; gap: 4px; font-weight: 60
 .hero-cog { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: var(--color-on-color); opacity: .9; }
 .pick-row { width: 100%; text-align: left; font-weight: 600; }
 .pick-row.on { border-color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface)); }
+
+.quick .primary span { background: var(--color-primary); color: var(--color-accent); }
+.more { position: relative; }
+.more .menu {
+  position: absolute; z-index: 16; right: 0; top: 100%; margin: 4px 0 0; padding: 4px; list-style: none; min-width: 180px;
+  background: #fcfcfc; border-radius: 14px; box-shadow: 0 4px 16px var(--color-scrim);
+}
+.more .menu button { width: 100%; min-height: 44px; padding: 0 12px; text-align: left; background: none; border: 0; border-radius: 10px; font-size: 1rem; flex-direction: row; }
+.more .menu button:active { background: var(--color-surface); }
+.fab-scrim { position: fixed; inset: 0; z-index: 15; }
+.start { min-height: 52px; font-size: 1.1rem; margin-top: 16px; }

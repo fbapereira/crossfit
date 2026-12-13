@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Disc, Dumbbell, Info, Plus, Settings, Trophy, TrendingUp, Weight } from 'lucide-vue-next'
-import DashboardHeader from '../components/DashboardHeader.vue'
+import { Dumbbell, Ellipsis, Settings, Trophy, TrendingUp, Weight } from 'lucide-vue-next'
 import LiftRowList, { type LiftRow } from '../components/LiftRowList.vue'
 import PlatePlanner from '../components/PlatePlanner.vue'
 import PrForm from '../components/PrForm.vue'
@@ -18,6 +17,8 @@ const u = computed(() => profile.p.unit)
 const plates = ref(false)
 const form = ref(false)
 const help = ref(false)
+const more = ref(false)
+const fromMore = (fn: () => void) => ((more.value = false), fn())
 
 const last = computed<LiftRow[]>(() =>
   store.last.map((p) => ({
@@ -54,26 +55,32 @@ const spark = computed(() => {
   const lo = Math.min(...t), span = Math.max(...t) - lo || 1
   return t.map((w, i) => `${(i / (t.length - 1)) * 120},${34 - ((w - lo) / span) * 30}`).join(' ')
 })
-const change = computed(() => trend.value.length > 1 ? Math.round((trend.value.at(-1)! - trend.value[0]!) * 100) / 100 : 0)
 </script>
 
 <template>
-  <DashboardHeader />
   <section class="hero">
     <button class="hero-cog" aria-label="Choose the lift to track" @click="picking = true"><Settings :size="20" /></button>
-    <p class="hero-label">{{ tracked ? 'Tracking' : 'Heaviest lift' }}</p>
+    <p class="hero-label">{{ top ? store.liftName(top.liftId) : tracked ? store.liftName(tracked) : 'Your heaviest lift' }}</p>
     <p class="hero-big num">{{ top ? fmt(top.weight, u) : '—' }}</p>
-    <p class="hero-sub">{{ top ? `${store.liftName(top.liftId)} · ${ago(top.date)}` : tracked ? `${store.liftName(tracked)} · no PR yet` : 'Log a PR to get started' }}</p>
+    <p class="hero-sub">{{ top ? ago(top.date) : tracked ? 'No PR yet' : 'Log a PR to get started' }}</p>
     <div v-if="spark" class="spark">
-      <svg viewBox="0 0 120 38" aria-hidden="true"><polyline :points="spark" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-      <span class="num">{{ change > 0 ? '+' : '' }}{{ change }} {{ u }}</span>
+      <svg viewBox="0 0 120 38" aria-hidden="true"><polyline :points="spark" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
     </div>
   </section>
   <nav class="quick" aria-label="Quick actions">
-    <button @click="form = true"><span><Plus :size="22" /></span>Add PR</button>
-    <button @click="plates = true"><span><Disc :size="22" /></span>Plates</button>
-    <button @click="$router.push('/gym')"><span><Dumbbell :size="22" /></span>Workout</button>
-    <button @click="$router.push('/calculator')"><span><Weight :size="22" /></span>Lift</button>
+    <button class="primary" @click="$router.push('/calculator')"><span><Weight :size="22" /></span>Workout</button>
+    <button @click="$router.push('/gym')"><span><Dumbbell :size="22" /></span>Gym</button>
+    <div class="more">
+      <button :aria-expanded="more" aria-haspopup="menu" @click="more = !more"><span><Ellipsis :size="22" /></span>More</button>
+      <template v-if="more">
+        <div class="fab-scrim" @click="more = false" />
+        <ul class="menu" role="menu">
+          <li><button role="menuitem" @click="fromMore(() => (form = true))">Add PR</button></li>
+          <li><button role="menuitem" @click="fromMore(() => (plates = true))">Plate helper</button></li>
+          <li><button role="menuitem" @click="fromMore(() => (help = true))">What is a PR?</button></li>
+        </ul>
+      </template>
+    </div>
   </nav>
   <section>
     <div class="stats">
@@ -89,12 +96,6 @@ const change = computed(() => trend.value.length > 1 ? Math.round((trend.value.a
   <section>
     <div class="section-head"><h2>Your bests</h2><span class="hint">daily mix</span></div>
     <LiftRowList :rows="bests" empty="Log a PR to see it here" />
-  </section>
-  <section>
-    <div class="section-head"><h2>New PRs</h2>
-      <button class="icon-btn" aria-label="What is a PR?" @click="help = true"><Info :size="22" /></button>
-    </div>
-    <LiftRowList :rows="broken" empty="Beat a previous best to see it here" />
   </section>
 
   <PlatePlanner :open="plates" :weights="[]" @close="plates = false" />
