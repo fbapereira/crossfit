@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { Dumbbell } from 'lucide-vue-next'
+
 export interface LiftRow {
   key: string
   liftId: string
@@ -15,13 +17,10 @@ defineProps<{ rows: LiftRow[]; empty: string }>()
   <p v-if="!rows.length" class="hint">{{ empty }}</p>
   <ul v-else class="rows">
     <li v-for="r in rows" :key="r.key">
-      <router-link :to="{ path: '/prs', query: { lift: r.liftId } }" class="row">
-        <span class="row-name">{{ r.name }}</span>
-        <span class="row-main num">
-          {{ r.main }} <small v-if="r.tag" class="tag">{{ r.tag }}</small>
-          <small v-if="r.gain" class="gain">{{ r.gain }}</small>
-        </span>
-        <span v-if="r.sub" class="row-sub">{{ r.sub }}</span>
+      <router-link :to="{ path: '/prs', query: { lift: r.liftId } }" class="tx">
+        <span class="ico"><Dumbbell :size="20" /></span>
+        <span class="tx-l"><b>{{ r.name }}</b><small class="hint">{{ r.sub }}</small></span>
+        <span class="tx-r num"><b>{{ r.main }}</b><small v-if="r.tag" class="hint">{{ r.tag }}</small><small v-if="r.gain" class="gain">{{ r.gain }}</small></span>
       </router-link>
     </li>
   </ul>

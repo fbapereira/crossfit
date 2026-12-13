@@ -175,3 +175,10 @@ label, .field { display: flex; flex-direction: column; gap: 4px; font-weight: 60
 .stat .num { font-size: 1.4rem; font-weight: 700; }
 .ico { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--color-primary) 15%, white); color: var(--color-primary); }
 .ico.up { background: color-mix(in srgb, var(--color-accent) 15%, white); color: var(--color-accent); }
+
+.tx { display: flex; align-items: center; gap: 12px; min-height: 56px; color: inherit; text-decoration: none; }
+.tx .ico { width: 44px; height: 44px; flex: none; }
+.tx-l, .tx-r { display: flex; flex-direction: column; min-width: 0; }
+.tx-l { flex: 1; }
+.tx-r { align-items: flex-end; }
+.tx small { font-size: .8rem; margin: 0; }
