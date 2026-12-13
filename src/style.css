@@ -59,7 +59,7 @@ section { display: flex; flex-direction: column; gap: 8px; }
 .btn { background: var(--color-primary); color: var(--color-on-color); border: 0; padding: 0 16px; font-weight: 600; }
 .btn:active { background: var(--color-primary-dark); }
 .btn:disabled { opacity: .5; }
-.topbar .btn { background: var(--color-bg); color: var(--color-primary); }
+.topbar .btn { background: var(--color-accent); color: var(--color-text); }
 .btn-ghost { background: none; border: 0; color: var(--color-primary); padding: 0 12px; }
 .icon-btn { min-width: 44px; display: grid; place-items: center; background: none; border: 0; text-decoration: none; font-size: 1.2rem; }
 input, select { width: 100%; padding: 0 12px; border: 1px solid var(--color-border); background: var(--color-bg); }

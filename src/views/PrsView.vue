@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Trophy } from 'lucide-vue-next'
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import PrForm from '../components/PrForm.vue'
@@ -25,7 +26,7 @@ const edit = (p?: PR) => ((editing.value = p), (open.value = true))
 </script>
 
 <template>
-  <header class="topbar"><h1>PRs</h1><button class="btn" @click="edit()">Add PR</button></header>
+  <header class="topbar"><Trophy :size="28" /><h1>PRs</h1><button class="btn" @click="edit()">Add PR</button></header>
   <label class="field">Lift
     <select v-model="filter">
       <option value="">All lifts</option>
