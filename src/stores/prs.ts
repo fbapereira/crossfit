@@ -12,6 +12,8 @@ export const usePrs = defineStore('prs', () => {
   const profile = useProfile()
   const lifts = ref<Lift[]>(storage.get('lifts', SEED.map((name) => ({ id: uid(), name }))))
   const prs = ref<PR[]>(storage.get('prs', []))
+  // seed ids are random: persist now, or a refresh re-seeds new ids and orphans every PR
+  storage.set('lifts', lifts.value)
   watch(lifts, (v) => storage.set('lifts', v), { deep: true, flush: 'sync' })
   watch(prs, (v) => storage.set('prs', v), { deep: true, flush: 'sync' })
 

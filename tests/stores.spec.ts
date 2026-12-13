@@ -85,3 +85,11 @@ describe('gym', () => {
     expect(g.workouts).toEqual([])
   })
 })
+
+describe('lift ids', () => {
+  it('survive a reload', () => {
+    const id = usePrs().lifts[0]!.id
+    setActivePinia(createPinia())
+    expect(usePrs().lifts[0]!.id).toBe(id)
+  })
+})
