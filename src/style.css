@@ -199,3 +199,5 @@ label, .field { display: flex; flex-direction: column; gap: 4px; font-weight: 60
 .order .row-name { flex: 1; }
 .handle { touch-action: none; cursor: grab; color: var(--color-text-muted); }
 .lifted { box-shadow: 0 2px 8px var(--color-scrim); }
+
+.tab.accent, .tab.accent.router-link-exact-active { background: var(--color-primary); color: var(--color-on-color); }
