@@ -74,3 +74,14 @@ describe('daily bests', () => {
   })
   it('shows all when 3 or fewer', () => expect(dailyBests(bests.slice(0, 2), 'x')).toHaveLength(2))
 })
+
+describe('gym', () => {
+  it('saves a named workout and removes it', async () => {
+    const { useGym } = await import('../src/stores/gym')
+    const g = useGym()
+    const w = g.save(' Leg day ', [{ machine: 'Leg Press', sets: 3, reps: 10, weight: 80 }])
+    expect(g.workouts[0]).toMatchObject({ name: 'Leg day' })
+    g.remove(w.id)
+    expect(g.workouts).toEqual([])
+  })
+})

@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import InstallPrompt from './components/InstallPrompt.vue'
-import { Calculator, Dumbbell, LayoutDashboard } from 'lucide-vue-next'
+import { Calculator, Dumbbell, LayoutDashboard, Trophy } from 'lucide-vue-next'
 
 const tabs = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/prs', label: 'PRs', icon: Dumbbell },
+  { to: '/prs', label: 'PRs', icon: Trophy },
   { to: '/calculator', label: 'Calculator', icon: Calculator },
+  { to: '/gym', label: 'Gym', icon: Dumbbell },
 ]
 </script>
 
