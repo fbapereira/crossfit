@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import InstallPrompt from './components/InstallPrompt.vue'
 import { Calculator, Dumbbell, LayoutDashboard } from 'lucide-vue-next'
 
 const tabs = [
@@ -10,6 +11,7 @@ const tabs = [
 
 <template>
   <main class="page"><router-view /></main>
+  <InstallPrompt />
   <nav class="tabbar" aria-label="Main">
     <router-link v-for="t in tabs" :key="t.to" :to="t.to" class="tab" :aria-label="t.label">
       <component :is="t.icon" :size="26" />

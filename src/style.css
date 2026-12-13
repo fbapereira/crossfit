@@ -136,3 +136,10 @@ label, .field { display: flex; flex-direction: column; gap: 4px; font-weight: 60
   .page { padding-left: 24px; padding-right: 24px; }
   .topbar { margin: 0 -24px; padding-left: 24px; padding-right: 24px; }
 }
+
+.install {
+  position: fixed; z-index: 11; left: 12px; right: 12px; margin: 0 auto; max-width: var(--col);
+  bottom: calc(var(--tabbar-h) + var(--safe-b) + 8px); display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px 10px 16px; background: var(--color-bg); border-radius: 16px; box-shadow: 0 4px 20px var(--color-scrim);
+}
+.install p { flex: 1; font-weight: 600; }
