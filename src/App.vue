@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import LoginView from './views/LoginView.vue'
 import InstallPrompt from './components/InstallPrompt.vue'
 import { Calculator, Dumbbell, LayoutDashboard, Trophy } from 'lucide-vue-next'
+
+defineProps<{ needsLogin?: boolean }>()
 
 const tabs = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -11,6 +14,8 @@ const tabs = [
 </script>
 
 <template>
+  <LoginView v-if="needsLogin" />
+  <template v-else>
   <main class="page"><router-view /></main>
   <InstallPrompt />
   <nav class="tabbar" aria-label="Main">
@@ -18,4 +23,5 @@ const tabs = [
       <component :is="t.icon" :size="26" :stroke-width="1" />
     </router-link>
   </nav>
+  </template>
 </template>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AvatarBadge from '../components/AvatarBadge.vue'
+import { signOut, supabase } from '../lib/cloud'
 import { AVATARS, avatarUri } from '../lib/avatars'
 import { useProfile } from '../stores/profile'
 import type { Rounding } from '../types'
@@ -32,4 +33,5 @@ const roundings: Rounding[] = [0, 0.5, 1, 2.5, 5]
       <option v-for="r in roundings" :key="r" :value="r">{{ r === 0 ? 'None' : r }}</option>
     </select>
   </label>
+  <button v-if="supabase" class="btn-ghost" @click="signOut">Sign out</button>
 </template>

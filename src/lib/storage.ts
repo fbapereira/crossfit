@@ -1,3 +1,5 @@
+import { push } from './cloud'
+
 // Swap this object for a backend-backed one later.
 export interface Storage {
   get<T>(key: string, fallback: T): T
@@ -15,5 +17,6 @@ export const storage: Storage = {
   },
   set(key, value) {
     localStorage.setItem('cf:' + key, JSON.stringify(value))
+    push(key, value)
   },
 }

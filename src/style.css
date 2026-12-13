@@ -182,3 +182,4 @@ label, .field { display: flex; flex-direction: column; gap: 4px; font-weight: 60
 .tx-l { flex: 1; }
 .tx-r { align-items: flex-end; }
 .tx small { font-size: .8rem; margin: 0; }
+.login-title { padding-top: 15vh; text-align: center; }
