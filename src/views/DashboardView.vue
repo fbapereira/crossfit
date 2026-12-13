@@ -60,7 +60,7 @@ const pick = (fn: () => void) => ((menu.value = false), fn())
   <div class="fab-wrap">
     <div v-if="menu" class="fab-menu">
       <button @click="pick(() => (plates = true))">Plate helper</button>
-      <button @click="pick(() => $router.push('/workout'))">Start workout</button>
+      <button @click="pick(() => $router.push('/gym'))">Start workout</button>
       <button @click="pick(() => (form = true))">Add PR</button>
     </div>
     <button class="fab" :aria-expanded="menu" aria-label="Quick actions" @click="menu = !menu">{{ menu ? '×' : '+' }}</button>

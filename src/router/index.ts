@@ -8,6 +8,5 @@ export default createRouter({
     { path: '/calculator', component: () => import('../views/CalculatorView.vue') },
     { path: '/gym', component: () => import('../views/GymView.vue') },
     { path: '/profile', component: () => import('../views/ProfileView.vue') },
-    { path: '/workout', component: () => import('../views/WorkoutView.vue') },
   ],
 })
