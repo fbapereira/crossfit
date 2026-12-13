@@ -4,6 +4,17 @@ export const PLATES: Record<Unit, number[]> = {
   kg: [25, 20, 15, 10, 5, 2.5, 1.25, 0.5],
   lb: [45, 35, 25, 10, 5, 2.5],
 }
+// Standard competition colours [background, text]; sub-5kg and lb sets follow the same idea.
+export const PLATE_COLORS: Record<Unit, Record<number, [string, string]>> = {
+  kg: {
+    25: ['#d62828', '#fff'], 20: ['#1e5eff', '#fff'], 15: ['#facc15', '#111'], 10: ['#15803d', '#fff'],
+    5: ['#4b5563', '#fff'], 2.5: ['#111827', '#fff'], 1.25: ['#cbd5e1', '#111'], 0.5: ['#f1f5f9', '#111'],
+  },
+  lb: {
+    45: ['#1e5eff', '#fff'], 35: ['#facc15', '#111'], 25: ['#15803d', '#fff'],
+    10: ['#4b5563', '#fff'], 5: ['#cbd5e1', '#111'], 2.5: ['#111827', '#fff'],
+  },
+}
 export const BARS: Record<Unit, number[]> = { kg: [20, 15], lb: [45, 35] }
 export const MAX_PER_SIDE = 8
 
