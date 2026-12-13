@@ -37,6 +37,20 @@ const broken = computed<LiftRow[]>(() =>
   })),
 )
 const top = computed(() => [...store.bests].sort((a, b) => b.weight - a.weight)[0])
+// weights of the top lift over time, for the hero sparkline
+const trend = computed(() =>
+  top.value
+    ? store.prs.filter((p) => p.liftId === top.value!.liftId).sort((a, b) => a.date.localeCompare(b.date))
+        .map((p) => convert(p.weight, p.unit, u.value))
+    : [],
+)
+const spark = computed(() => {
+  const t = trend.value
+  if (t.length < 2) return ''
+  const lo = Math.min(...t), span = Math.max(...t) - lo || 1
+  return t.map((w, i) => `${(i / (t.length - 1)) * 120},${34 - ((w - lo) / span) * 30}`).join(' ')
+})
+const change = computed(() => trend.value.length > 1 ? Math.round((trend.value.at(-1)! - trend.value[0]!) * 100) / 100 : 0)
 </script>
 
 <template>
@@ -45,6 +59,10 @@ const top = computed(() => [...store.bests].sort((a, b) => b.weight - a.weight)[
     <p class="hero-label">Heaviest lift</p>
     <p class="hero-big num">{{ top ? fmt(top.weight, u) : '—' }}</p>
     <p class="hero-sub">{{ top ? `${store.liftName(top.liftId)} · ${ago(top.date)}` : 'Log a PR to get started' }}</p>
+    <div v-if="spark" class="spark">
+      <svg viewBox="0 0 120 38" aria-hidden="true"><polyline :points="spark" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <span class="num">{{ change > 0 ? '+' : '' }}{{ change }} {{ u }}</span>
+    </div>
   </section>
   <nav class="quick" aria-label="Quick actions">
     <button @click="form = true"><span><Plus :size="22" /></span>Add PR</button>
