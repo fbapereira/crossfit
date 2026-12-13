@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import AvatarBadge from '../components/AvatarBadge.vue'
-import { AVATARS } from '../lib/avatars'
+import { AVATARS, avatarUri } from '../lib/avatars'
 import { useProfile } from '../stores/profile'
 import type { Rounding } from '../types'
 
@@ -17,9 +17,9 @@ const roundings: Rounding[] = [0, 0.5, 1, 2.5, 5]
   <label class="field">Name <input v-model="profile.p.name" type="text" /></label>
   <div class="field">Avatar
     <div class="chips">
-      <button class="chip" :class="{ on: !profile.p.avatar }" @click="profile.p.avatar = undefined">Initials</button>
-      <button v-for="a in AVATARS" :key="a" class="chip" :class="{ on: profile.p.avatar === a }"
-        :aria-label="`Avatar ${a}`" @click="profile.p.avatar = a">{{ a }}</button>
+      <button class="chip" :class="{ on: !profile.p.avatar }" @click="profile.p.avatar = undefined">Default</button>
+      <button v-for="a in AVATARS" :key="a" class="chip pick" :class="{ on: profile.p.avatar === a }"
+        :aria-label="`Avatar ${a}`" @click="profile.p.avatar = a"><img :src="avatarUri(a)" alt="" width="32" height="32" /></button>
     </div>
   </div>
   <div class="field">Units
