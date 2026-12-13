@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import LoginView from './views/LoginView.vue'
+import AvatarBadge from './components/AvatarBadge.vue'
 import InstallPrompt from './components/InstallPrompt.vue'
 import { Calculator, Dumbbell, LayoutDashboard, Trophy } from 'lucide-vue-next'
 
@@ -22,6 +23,7 @@ const tabs = [
     <router-link v-for="t in tabs" :key="t.to" :to="t.to" class="tab" :aria-label="t.label">
       <component :is="t.icon" :size="26" :stroke-width="1" />
     </router-link>
+    <router-link to="/profile" class="tab" aria-label="Profile"><AvatarBadge :size="34" /></router-link>
   </nav>
   </template>
 </template>

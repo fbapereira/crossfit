@@ -12,7 +12,7 @@ const idx = ref(0) // position in the flattened list of sets
 
 const toggle = (m: string) => {
   if (picked.value[m]) delete picked.value[m]
-  else picked.value[m] = { machine: m, sets: 3, reps: 10, weight: 0 }
+  else picked.value[m] = { machine: m, sets: 3, reps: 10, weight: 1 }
 }
 const chosen = computed(() => gym.machines.filter((m) => picked.value[m]).map((m) => picked.value[m]!))
 const valid = computed(() => chosen.value.length > 0 && chosen.value.every((e) => e.sets >= 1 && e.reps >= 1 && e.weight >= 0))

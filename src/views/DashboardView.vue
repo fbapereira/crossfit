@@ -6,6 +6,7 @@ import LiftRowList, { type LiftRow } from '../components/LiftRowList.vue'
 import PlatePlanner from '../components/PlatePlanner.vue'
 import PrForm from '../components/PrForm.vue'
 import PrHelp from '../components/PrHelp.vue'
+import { ago } from '../lib/liftIcons'
 import { convert, fmt } from '../lib/units'
 import { usePrs } from '../stores/prs'
 import { useProfile } from '../stores/profile'
@@ -43,7 +44,7 @@ const top = computed(() => [...store.bests].sort((a, b) => b.weight - a.weight)[
   <section class="hero">
     <p class="hero-label">Heaviest lift</p>
     <p class="hero-big num">{{ top ? fmt(top.weight, u) : '—' }}</p>
-    <p class="hero-sub">{{ top ? store.liftName(top.liftId) : 'Log a PR to get started' }}</p>
+    <p class="hero-sub">{{ top ? `${store.liftName(top.liftId)} · ${ago(top.date)}` : 'Log a PR to get started' }}</p>
   </section>
   <nav class="quick" aria-label="Quick actions">
     <button @click="form = true"><span><Plus :size="22" /></span>Add PR</button>
@@ -52,7 +53,6 @@ const top = computed(() => [...store.bests].sort((a, b) => b.weight - a.weight)[
     <button @click="$router.push('/calculator')"><span><Calculator :size="22" /></span>Calc</button>
   </nav>
   <section>
-    <div class="section-head"><h2>Quick overview</h2></div>
     <div class="stats">
       <div class="stat"><span class="ico"><Trophy :size="16" /></span><p class="hint">PRs logged</p><p class="num">{{ store.prs.length }}</p></div>
       <div class="stat"><span class="ico up"><TrendingUp :size="16" /></span><p class="hint">New PRs</p><p class="num">{{ broken.length }}</p></div>

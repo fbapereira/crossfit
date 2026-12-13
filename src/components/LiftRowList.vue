@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Dumbbell } from 'lucide-vue-next'
+import { liftIcon } from '../lib/liftIcons'
 
 export interface LiftRow {
   key: string
@@ -18,7 +18,7 @@ defineProps<{ rows: LiftRow[]; empty: string }>()
   <ul v-else class="rows">
     <li v-for="r in rows" :key="r.key">
       <router-link :to="{ path: '/prs', query: { lift: r.liftId } }" class="tx">
-        <span class="ico"><Dumbbell :size="20" /></span>
+        <span class="ico"><component :is="liftIcon(r.name)" :size="20" /></span>
         <span class="tx-l"><b>{{ r.name }}</b><small class="hint">{{ r.sub }}</small></span>
         <span class="tx-r num"><b>{{ r.main }}</b><small v-if="r.tag" class="hint">{{ r.tag }}</small><small v-if="r.gain" class="gain">{{ r.gain }}</small></span>
       </router-link>

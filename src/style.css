@@ -120,7 +120,7 @@ label, .field { display: flex; flex-direction: column; gap: 4px; font-weight: 60
 .tabbar {
   position: fixed; z-index: 10; left: 12px; right: 12px; margin: 0 auto; max-width: var(--col);
   bottom: calc(12px + var(--safe-b)); display: flex; justify-content: space-between; padding: 6px;
-  background: var(--color-bg); border-radius: 999px; box-shadow: 0 4px 20px var(--color-scrim);
+  background: #fcfcfc; border-radius: 999px; box-shadow: 0 4px 20px var(--color-scrim);
 }
 .tab {
   flex: none; display: grid; place-items: center; width: 48px; height: 48px; min-height: 0; border-radius: 50%;
@@ -169,7 +169,7 @@ label, .field { display: flex; flex-direction: column; gap: 4px; font-weight: 60
 }
 .quick span {
   width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--color-bg); color: var(--color-primary); box-shadow: 0 4px 14px var(--color-scrim);
+  background: var(--color-bg); color: var(--color-primary); box-shadow: 0 1px 4px var(--color-scrim);
 }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .stat { background: var(--color-surface); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 2px; }
@@ -177,7 +177,7 @@ label, .field { display: flex; flex-direction: column; gap: 4px; font-weight: 60
 .ico { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--color-primary) 15%, var(--color-surface)); color: var(--color-primary); }
 .ico.up { background: var(--color-accent); color: var(--color-text); }
 
-.tx { display: flex; align-items: center; gap: 12px; min-height: 56px; color: inherit; text-decoration: none; }
+.tx { display: flex; background: var(--color-surface); border-radius: 16px; padding: 10px 12px; align-items: center; gap: 12px; min-height: 56px; color: inherit; text-decoration: none; }
 .tx .ico { width: 44px; height: 44px; flex: none; }
 .tx-l, .tx-r { display: flex; flex-direction: column; min-width: 0; }
 .tx-l { flex: 1; }
