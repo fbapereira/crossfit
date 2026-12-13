@@ -193,3 +193,9 @@ label, .field { display: flex; flex-direction: column; gap: 4px; font-weight: 60
 .hero { position: relative; }
 .spark { position: absolute; right: 20px; bottom: 18px; display: flex; flex-direction: column; align-items: flex-end; font-weight: 700; }
 .spark svg { width: 120px; height: 38px; }
+
+.stack { margin-top: 16px; }
+.order { display: flex; align-items: center; gap: 8px; }
+.order .row-name { flex: 1; }
+.handle { touch-action: none; cursor: grab; color: var(--color-text-muted); }
+.lifted { box-shadow: 0 2px 8px var(--color-scrim); }
