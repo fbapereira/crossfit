@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Info } from 'lucide-vue-next'
+import { Calculator, Dumbbell, Info, Plus, Trophy, TrendingUp, Weight } from 'lucide-vue-next'
 import DashboardHeader from '../components/DashboardHeader.vue'
 import LiftRowList, { type LiftRow } from '../components/LiftRowList.vue'
 import PlatePlanner from '../components/PlatePlanner.vue'
@@ -13,7 +13,6 @@ import { useProfile } from '../stores/profile'
 const store = usePrs()
 const profile = useProfile()
 const u = computed(() => profile.p.unit)
-const menu = ref(false)
 const plates = ref(false)
 const form = ref(false)
 const help = ref(false)
@@ -36,11 +35,30 @@ const broken = computed<LiftRow[]>(() =>
     main: fmt(n.weight, u.value), sub: `was ${n.prev}`, gain: `+${n.gain} ${u.value}`,
   })),
 )
-const pick = (fn: () => void) => ((menu.value = false), fn())
+const top = computed(() => [...store.bests].sort((a, b) => b.weight - a.weight)[0])
 </script>
 
 <template>
   <DashboardHeader />
+  <section class="hero">
+    <p class="hero-label">Heaviest lift</p>
+    <p class="hero-big num">{{ top ? fmt(top.weight, u) : '—' }}</p>
+    <p class="hero-sub">{{ top ? store.liftName(top.liftId) : 'Log a PR to get started' }}</p>
+  </section>
+  <nav class="quick" aria-label="Quick actions">
+    <button @click="form = true"><span><Plus :size="22" /></span>Add PR</button>
+    <button @click="plates = true"><span><Weight :size="22" /></span>Plates</button>
+    <button @click="$router.push('/gym')"><span><Dumbbell :size="22" /></span>Workout</button>
+    <button @click="$router.push('/calculator')"><span><Calculator :size="22" /></span>Calc</button>
+  </nav>
+  <section>
+    <div class="section-head"><h2>Quick overview</h2></div>
+    <div class="stats">
+      <div class="stat"><span class="ico"><Trophy :size="16" /></span><p class="hint">PRs logged</p><p class="num">{{ store.prs.length }}</p></div>
+      <div class="stat"><span class="ico up"><TrendingUp :size="16" /></span><p class="hint">New PRs</p><p class="num">{{ broken.length }}</p></div>
+      <div class="stat"><span class="ico"><Dumbbell :size="16" /></span><p class="hint">Lifts</p><p class="num">{{ bests.length }}</p></div>
+    </div>
+  </section>
   <section>
     <div class="section-head"><h2>Last lifts</h2><router-link to="/prs">See all</router-link></div>
     <LiftRowList :rows="last" empty="Log a PR to see it here" />
@@ -56,15 +74,6 @@ const pick = (fn: () => void) => ((menu.value = false), fn())
     <LiftRowList :rows="broken" empty="Beat a previous best to see it here" />
   </section>
 
-  <div v-if="menu" class="fab-scrim" @click="menu = false" />
-  <div class="fab-wrap">
-    <div v-if="menu" class="fab-menu">
-      <button @click="pick(() => (plates = true))">Plate helper</button>
-      <button @click="pick(() => $router.push('/gym'))">Start workout</button>
-      <button @click="pick(() => (form = true))">Add PR</button>
-    </div>
-    <button class="fab" :aria-expanded="menu" aria-label="Quick actions" @click="menu = !menu">{{ menu ? '×' : '+' }}</button>
-  </div>
   <PlatePlanner :open="plates" :weights="[]" @close="plates = false" />
   <PrHelp :open="help" @close="help = false" />
   <PrForm :open="form" @close="form = false" />
