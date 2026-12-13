@@ -118,10 +118,14 @@ label, .field { display: flex; flex-direction: column; gap: 4px; font-weight: 60
 /* floating pill nav + fab */
 .tabbar {
   position: fixed; z-index: 10; left: 12px; right: 12px; margin: 0 auto; max-width: var(--col);
-  bottom: calc(12px + var(--safe-b)); display: flex; justify-content: space-around; padding: 6px;
+  bottom: calc(12px + var(--safe-b)); display: flex; justify-content: space-between; padding: 6px;
   background: var(--color-bg); border-radius: 999px; box-shadow: 0 4px 20px var(--color-scrim);
 }
-.tab { flex: 1; display: grid; place-items: center; height: 48px; border-radius: 999px; color: var(--color-text); }
+.tab {
+  flex: none; display: grid; place-items: center; width: 48px; height: 48px; min-height: 0; border-radius: 50%;
+  color: var(--color-text); -webkit-tap-highlight-color: transparent;
+}
+.tab:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 .tab.router-link-exact-active { background: var(--color-surface); color: var(--color-primary); }
 .fab-scrim { position: fixed; inset: 0; z-index: 15; }
 .fab-wrap {

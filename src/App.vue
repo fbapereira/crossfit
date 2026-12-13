@@ -14,7 +14,7 @@ const tabs = [
   <InstallPrompt />
   <nav class="tabbar" aria-label="Main">
     <router-link v-for="t in tabs" :key="t.to" :to="t.to" class="tab" :aria-label="t.label">
-      <component :is="t.icon" :size="26" />
+      <component :is="t.icon" :size="26" :stroke-width="1" />
     </router-link>
   </nav>
 </template>
